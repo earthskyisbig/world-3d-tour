@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계 도시 3D 투어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+  :root { --bg: rgba(14,18,26,.86); --line: rgba(255,255,255,.12); --fg: #f3f5f8; --mut: #a9b3c2; --acc: #ffc440; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--fg); font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  .cesium-viewer-bottom { display: none; }
+  #panel { position: absolute; top: 16px; left: 16px; bottom: 16px; width: 320px; background: var(--bg); backdrop-filter: blur(10px);
+    border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; z-index: 5; }
+  #panel h1 { margin: 0; padding: 18px 20px 6px; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+  #panel h1 span { color: var(--acc); }
+  #panel .sub { padding: 0 20px 12px; color: var(--mut); font-size: 13px; }
+  #cities { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; border-bottom: 1px solid var(--line); }
+  #cities button { flex: 1 1 auto; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--fg); border-radius: 999px;
+    padding: 8px 12px; font: 600 14px inherit; font-family: inherit; cursor: pointer; }
+  #cities button.on { background: var(--acc); color: #111; border-color: var(--acc); }
+  #spots { flex: 1; overflow-y: auto; padding: 8px 10px 12px; }
+  .spot { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; cursor: pointer; }
+  .spot:hover, .spot.on { background: rgba(255,255,255,.08); }
+  .spot .n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: rgba(255,196,64,.18); color: var(--acc); font-weight: 800;
+    display: grid; place-items: center; font-size: 13px; }
+  .spot b { display: block; font-size: 15px; }
+  .spot small { color: var(--mut); font-size: 12px; }
+  #tools { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 5; }
+  #tools button { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+    font: 600 14px inherit; font-family: inherit; cursor: pointer; backdrop-filter: blur(10px); }
+  #tools button.on { background: var(--acc); color: #111; }
+  #card { position: absolute; left: 352px; bottom: 24px; max-width: 520px; background: var(--bg); border: 1px solid var(--line);
+    border-left: 6px solid var(--acc); border-radius: 14px; padding: 14px 18px; z-index: 5; display: none; backdrop-filter: blur(10px); }
+  #card b { font-size: 22px; } #card i { color: var(--mut); font-style: normal; margin-left: 8px; font-size: 14px; }
+  #card p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  #notice { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(40,30,0,.9); border: 1px solid var(--acc);
+    color: #ffe7a6; padding: 8px 14px; border-radius: 10px; font-size: 13px; z-index: 6; display: none; max-width: 60vw; text-align: center; }
+  #credit { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.75); z-index: 5; text-shadow: 0 1px 2px #000; }
+  dialog { background: #121822; color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 460px; }
+  dialog input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #0b0f15; color: var(--fg); margin: 6px 0 12px; }
+  dialog button { padding: 9px 16px; border-radius: 10px; border: 0; background: var(--acc); font-weight: 700; cursor: pointer; }
+  dialog p { color: var(--mut); font-size: 13px; line-height: 1.5; }
+  #toggle { display: none; }
+  @media (max-width: 760px) {
+    #panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: 42vh; }
+    #panel.min { height: 112px; }
+    #toggle { display: block; position: absolute; right: 14px; top: 14px; background: none; border: 0; color: var(--mut); font-size: 13px; }
+    #card { left: 8px; right: 8px; bottom: calc(42vh + 16px); max-width: none; }
+    #tools { top: 8px; right: 8px; } #tools button { padding: 8px 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="notice"></div>
+<div id="panel">
+  <button id="toggle">접기</button>
+  <h1>세계 도시 <span>3D 투어</span></h1>
+  <div class="sub">도시를 고르고, 명소를 누르면 그곳으로 날아가요.</div>
+  <div id="cities"></div>
+  <div id="spots"></div>
+</div>
+<div id="tools">
+  <button id="orbit" title="지금 보는 곳을 천천히 선회">🚁 드론 선회</button>
+  <button id="tour" title="명소를 차례로 비행">▶ 자동 투어</button>
+  <button id="keys" title="실사 3D 키 설정">⚙</button>
+</div>
+<div id="card"><b id="cTitle"></b><i id="cEn"></i><p id="cDesc"></p></div>
+<div id="credit"></div>
+<dialog id="dlg">
+  <h3 style="margin-top:0">실사 3D 켜기</h3>
+  <p>구글 실사 3D 타일을 쓰려면 키가 하나 필요해요. 둘 중 하나만 넣으면 됩니다. 이 브라우저에만 저장돼요.</p>
+  <label>Cesium ion 토큰</label><input id="ionKey" placeholder="eyJhbGciOi...">
+  <label>또는 구글 Map Tiles API 키</label><input id="gKey" placeholder="AIza...">
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button id="clear" style="background:#333;color:#ddd">지우기</button><button id="save">저장하고 다시 열기</button></div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<script src="config.js"></script>
+<script src="cities.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const ls = { get: (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+               set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  const qs = new URLSearchParams(location.search);
+  const CFG = window.TOUR_CONFIG || {};
+  const ionToken = qs.get("ion") || ls.get("ionToken") || CFG.ionToken || "";
+  const gKey = qs.get("gkey") || ls.get("googleKey") || CFG.googleKey || "";
+  const photo = !!(ionToken || gKey);
+  if (ionToken) Cesium.Ion.defaultAccessToken = ionToken;
+
+  const viewer = new Cesium.Viewer("map", {
+    animation: false, timeline: false, baseLayerPicker: false, geocoder: false, homeButton: false, sceneModePicker: false,
+    navigationHelpButton: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
+    globe: photo ? false : undefined,
+    baseLayer: photo ? false : Cesium.ImageryLayer.fromProviderAsync(
+      Cesium.ArcGisMapServerImageryProvider.fromUrl("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer")),
+  });
+  viewer.scene.skyAtmosphere.show = true;
+  viewer.scene.screenSpaceCameraController.enableCollisionDetection = true;
+  let tileset = null;
+  if (photo) {
+    try {
+      if (gKey) Cesium.GoogleMaps.defaultApiKey = gKey;
+      tileset = await Cesium.createGooglePhotorealistic3DTileset(gKey || undefined, { showCreditsOnScreen: true });
+      viewer.scene.primitives.add(tileset);
+    } catch (e) {
+      $("notice").textContent = "실사 3D를 불러오지 못했어요(키를 확인해 주세요): " + e.message;
+      $("notice").style.display = "block";
+    }
+  } else {
+    $("notice").innerHTML = "지금은 위성사진 모드예요. ⚙에서 키를 넣으면 실사 3D 건물이 보여요.";
+    $("notice").style.display = "block";
+    $("credit").textContent = "Imagery © Esri, Maxar, Earthstar Geographics";
+  }
+
+  // ---------- pins ----------
+  function pinImage(n) {
+    const c = document.createElement("canvas"); c.width = 44; c.height = 58;
+    const g = c.getContext("2d");
+    g.fillStyle = "#ffc440"; g.strokeStyle = "#fff"; g.lineWidth = 3;
+    g.beginPath(); g.arc(22, 22, 18, Math.PI, 0); g.quadraticCurveTo(40, 38, 22, 55); g.quadraticCurveTo(4, 38, 4, 22); g.fill(); g.stroke();
+    g.fillStyle = "#111"; g.font = "800 17px 'Noto Sans KR', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 22, 23);
+    return c;
+  }
+  let city = null, idx = -1;
+  const ell = (sp) => (sp.h || 0) + (city.geoid || 0);
+  function showCity(c, fly = true) {
+    stopAll();
+    city = c; idx = -1;
+    viewer.entities.removeAll();
+    document.querySelectorAll("#cities button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
+    $("spots").innerHTML = "";
+    c.spots.forEach((sp, i) => {
+      viewer.entities.add({
+        id: c.id + ":" + i,
+        position: Cesium.Cartesian3.fromDegrees(sp.lon, sp.lat, ell(sp)),
+        billboard: { image: pinImage(i + 1), verticalOrigin: Cesium.VerticalOrigin.BOTTOM, scale: 0.8,
+                     disableDepthTestDistance: Number.POSITIVE_INFINITY,
+                     scaleByDistance: new Cesium.NearFarScalar(800, 1.0, 20000, 0.55) },
+        label: { text: sp.ko, font: "700 15px 'Noto Sans KR', sans-serif", fillColor: Cesium.Color.WHITE, outlineColor: Cesium.Color.BLACK,
+                 outlineWidth: 4, style: Cesium.LabelStyle.FILL_AND_OUTLINE, verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+                 pixelOffset: new Cesium.Cartesian2(0, -50), disableDepthTestDistance: Number.POSITIVE_INFINITY,
+                 showBackground: true, backgroundColor: new Cesium.Color(0.05, 0.07, 0.1, 0.7),
+                 translucencyByDistance: new Cesium.NearFarScalar(12000, 1.0, 30000, 0.0) },
+      });
+      const el = document.createElement("div");
+      el.className = "spot"; el.dataset.i = i;
+      el.innerHTML = `<div class="n">${i + 1}</div><div><b>${sp.ko}</b><small>${sp.en}</small></div>`;
+      el.onclick = () => { stopAll(); goSpot(i); };
+      $("spots").appendChild(el);
+    });
+    $("card").style.display = "none";
+    if (fly) {
+      const v = c.view;
+      flyAround(v.lat, v.lon, (c.ground || 0) + (c.geoid || 0), v.range, v.heading, v.pitch, 4);
+    }
+    try { history.replaceState(null, "", "#" + c.id); } catch (e) {}
+  }
+  function flyAround(lat, lon, hEll, range, heading, pitch, dur) {
+    const center = Cesium.Cartesian3.fromDegrees(lon, lat, hEll);
+    return new Promise((res) => viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(center, 0), {
+      offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(heading), Cesium.Math.toRadians(pitch), range),
+      duration: dur, complete: res, cancel: res }));
+  }
+  function goSpot(i) {
+    idx = i;
+    const sp = city.spots[i];
+    document.querySelectorAll(".spot").forEach((e) => e.classList.toggle("on", +e.dataset.i === i));
+    const el = document.querySelector(`.spot[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" });
+    $("cTitle").textContent = sp.ko; $("cEn").textContent = sp.en; $("cDesc").textContent = sp.d; $("card").style.display = "block";
+    const target = (city.ground || 0) + ((sp.h || 0) - (city.ground || 0)) * 0.45 + (city.geoid || 0);
+    const heading = Cesium.Math.toDegrees(viewer.camera.heading);
+    return flyAround(sp.lat, sp.lon, target, sp.range || 900, heading, -28, 3.2);
+  }
+
+  // ---------- drone orbit & auto tour ----------
+  let orbiting = false, touring = false, tourTimer = null;
+  function centerOfView() {
+    const s = viewer.scene, w = s.canvas.clientWidth, h = s.canvas.clientHeight;
+    let p = s.pickPositionSupported ? s.pickPosition(new Cesium.Cartesian2(w / 2, h / 2)) : undefined;
+    if (!p) { const ray = viewer.camera.getPickRay(new Cesium.Cartesian2(w / 2, h / 2)); p = s.globe ? s.globe.pick(ray, s) : undefined; }
+    return p;
+  }
+  let orbitCenter = null, orbitRange = 1000, orbitPitch = -0.5;
+  function startOrbit() {
+    const c = centerOfView(); if (!c) return false;
+    orbitCenter = c; orbitRange = Cesium.Cartesian3.distance(viewer.camera.positionWC, c); orbitPitch = viewer.camera.pitch;
+    orbiting = true; $("orbit").classList.add("on"); return true;
+  }
+  function stopOrbit() {
+    if (!orbiting) return; orbiting = false; $("orbit").classList.remove("on");
+    viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  }
+  viewer.clock.onTick.addEventListener(() => {
+    if (!orbiting || !orbitCenter) return;
+    const h = viewer.camera.heading + Cesium.Math.toRadians(0.12);
+    viewer.camera.lookAt(orbitCenter, new Cesium.HeadingPitchRange(h, orbitPitch, orbitRange));
+  });
+  function stopAll() { stopOrbit(); touring = false; clearTimeout(tourTimer); $("tour").classList.remove("on"); $("tour").textContent = "▶ 자동 투어"; }
+  async function tourStep() {
+    if (!touring) return;
+    const next = (idx + 1) % city.spots.length;
+    stopOrbit();
+    await goSpot(next);
+    if (!touring) return;
+    startOrbit();
+    tourTimer = setTimeout(tourStep, 7000);
+  }
+  $("orbit").onclick = () => { if (orbiting) stopOrbit(); else { touring = false; startOrbit(); } };
+  $("tour").onclick = () => {
+    if (touring) { stopAll(); return; }
+    stopOrbit(); touring = true; $("tour").classList.add("on"); $("tour").textContent = "■ 투어 멈춤"; tourStep();
+  };
+  // user grabs the map -> stop automatic motion
+  ["pointerdown", "wheel"].forEach((ev) => viewer.canvas.addEventListener(ev, () => { if (orbiting || touring) stopAll(); }));
+
+  // click a pin
+  new Cesium.ScreenSpaceEventHandler(viewer.canvas).setInputAction((m) => {
+    const picked = viewer.scene.pick(m.position);
+    if (picked && picked.id && typeof picked.id.id === "string" && picked.id.id.startsWith(city.id + ":")) {
+      stopAll(); goSpot(+picked.id.id.split(":")[1]);
+    }
+  }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+  // ---------- city buttons ----------
+  window.CITIES.forEach((c) => {
+    const b = document.createElement("button");
+    b.textContent = c.ko; b.dataset.id = c.id; b.onclick = () => showCity(c);
+    $("cities").appendChild(b);
+  });
+  $("toggle").onclick = () => { $("panel").classList.toggle("min"); $("toggle").textContent = $("panel").classList.contains("min") ? "펼치기" : "접기"; };
+
+  // ---------- keys dialog ----------
+  $("keys").onclick = () => { $("ionKey").value = ls.get("ionToken"); $("gKey").value = ls.get("googleKey"); $("dlg").showModal(); };
+  $("save").onclick = () => { ls.set("ionToken", $("ionKey").value.trim()); ls.set("googleKey", $("gKey").value.trim()); location.reload(); };
+  $("clear").onclick = () => { ls.set("ionToken", ""); ls.set("googleKey", ""); location.reload(); };
+
+  const start = window.CITIES.find((c) => c.id === location.hash.slice(1)) || window.CITIES[0];
+  // start from space, then fly in
+  viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(start.view.lon, start.view.lat - 8, 9000000) });
+  setTimeout(() => showCity(start), 600);
+  window.__tour = { viewer, showCity, goSpot };
+})();
+</script>
+</body>
+</html>

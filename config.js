@@ -1,2 +1,2 @@
 // 공개 배포용 기본 키. Cesium ion 토큰은 ion.cesium.com > Access Tokens에서 "Allowed URLs"를 이 사이트 주소로 제한해서 넣는다.
-window.TOUR_CONFIG = { ionToken: "", googleKey: "" };
+window.TOUR_CONFIG = { ionToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6Imc0MHpiS1luQmQ0TkxjR0YiLCJqdGkiOiJmZjU1MTNmZS1lMTI2LTQwOGEtOTlmOS01MWM1YzM0ZGMwYmUiLCJpZCI6NTU4Njg3LCJzdWIiOiJhbGdvIiwiaXNzIjoiaHR0cHM6Ly9hcGkuY2VzaXVtLmNvbSIsImF1ZCI6IndvcmxkLTNkLXRvdXIgKEdpdEh1YiBQYWdlcykiLCJpYXQiOjE3OTU4NzEzNjJ9.k5_jo71vo3qY8IUibBENEfEnlyd0Hj3UgDFs8_wy_jQ", googleKey: "" };

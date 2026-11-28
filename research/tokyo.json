@@ -1,0 +1,186 @@
+[
+{
+"cat": "food",
+"ko": "쓰키지 장외시장",
+"en": "Tsukiji Outer Market",
+"lat": 35.66536,
+"lon": 139.77053,
+"d": "해산물 덮밥·계란말이 길거리 먹거리 시장",
+"src": "https://www.tsukiji.or.jp/"
+},
+{
+"cat": "food",
+"ko": "이치란 시부야점",
+"en": "Ichiran Shibuya",
+"lat": 35.66113,
+"lon": 139.70099,
+"d": "1인 칸막이 좌석 돈코츠 라멘",
+"src": "https://ichiran.com/shop/tokyo/shibuya/"
+},
+{
+"cat": "food",
+"ko": "돈카츠 마이센 아오야마 본점",
+"en": "Tonkatsu Maisen Aoyama Honten",
+"lat": 35.66797,
+"lon": 139.71153,
+"d": "옛 목욕탕 건물을 쓰는 돈카츠 본점",
+"src": "https://mai-sen.com/"
+},
+{
+"cat": "food",
+"ko": "아후리 하라주쿠점",
+"en": "AFURI Harajuku",
+"lat": 35.67299,
+"lon": 139.70381,
+"d": "유자 시오 라멘으로 알려진 라멘집",
+"src": "https://afuri.com/"
+},
+{
+"cat": "food",
+"ko": "스시잔마이 본점",
+"en": "Sushi Zanmai Honten",
+"lat": 35.66594,
+"lon": 139.77063,
+"d": "쓰키지의 24시간 스시 체인 본점",
+"src": "https://www.kiyomura.co.jp/"
+},
+{
+"cat": "food",
+"ko": "쓰키시마 몬자 거리",
+"en": "Tsukishima Monja Street",
+"lat": 35.66428,
+"lon": 139.78246,
+"d": "몬자야키 가게가 모인 상점가",
+"src": "https://www.monja.gr.jp/"
+},
+{
+"cat": "shop",
+"ko": "시부야 파르코",
+"en": "Shibuya PARCO",
+"lat": 35.66195,
+"lon": 139.69877,
+"d": "닌텐도·포켓몬 매장이 있는 패션 빌딩",
+"src": "https://shibuya.parco.jp/"
+},
+{
+"cat": "shop",
+"ko": "메가 돈키호테 시부야 본점",
+"en": "MEGA Don Quijote Shibuya",
+"lat": 35.66048,
+"lon": 139.69786,
+"d": "과자·화장품·기념품 대형 할인점",
+"src": "https://www.donki.com/"
+},
+{
+"cat": "shop",
+"ko": "긴자 식스",
+"en": "GINZA SIX",
+"lat": 35.66957,
+"lon": 139.76407,
+"d": "명품 매장과 옥상 정원 · 긴자",
+"src": "https://ginza6.tokyo/"
+},
+{
+"cat": "shop",
+"ko": "오모테산도 힐즈",
+"en": "Omotesando Hills",
+"lat": 35.6673,
+"lon": 139.70852,
+"d": "안도 다다오 설계 쇼핑몰",
+"src": "https://www.omotesandohills.com/"
+},
+{
+"cat": "shop",
+"ko": "요도바시 아키바",
+"en": "Yodobashi Multimedia Akiba",
+"lat": 35.69878,
+"lon": 139.77473,
+"d": "아키하바라역 앞 대형 가전·장난감 매장",
+"src": "https://www.yodobashi-akiba.com/"
+},
+{
+"cat": "hot",
+"ko": "팀랩 보더리스 (아자부다이 힐즈)",
+"en": "teamLab Borderless",
+"lat": 35.662,
+"lon": 139.74342,
+"d": "아자부다이로 옮긴 몰입형 디지털 미술관",
+"src": "https://www.barchart.com/story/news/1617230/teamlab-borderless-ranked-among-the-world-s-100-most-visited-art-museums-and-4th-in-japan",
+"note": "2024년 2월 재개관 · 2025년 방문객 약 169만 명"
+},
+{
+"cat": "hot",
+"ko": "도요스 센캬쿠반라이",
+"en": "Toyosu Senkyaku Banrai",
+"lat": 35.64546,
+"lon": 139.78366,
+"d": "도요스 시장 옆 에도풍 먹거리·온천",
+"src": "https://soranews24.com/2024/02/23/edo-themed-onsen-and-restaurant-complex-opens-in-tokyo-but-do-overseas-tourists-know-about-it/",
+"note": "2024년 2월 개장"
+},
+{
+"cat": "hot",
+"ko": "시부야 사쿠라 스테이지",
+"en": "Shibuya Sakura Stage",
+"lat": 35.65626,
+"lon": 139.7023,
+"d": "시부야역 남쪽 새 상업·푸드홀 단지",
+"src": "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005513/",
+"note": "2024년 7월 상업 구역 개장"
+},
+{
+"cat": "hot",
+"ko": "다카나와 게이트웨이 시티",
+"en": "Takanawa Gateway City",
+"lat": 35.63645,
+"lon": 139.74009,
+"d": "다카나와게이트웨이역 앞 새 복합 시가지",
+"src": "https://english.adnkronos.com/2026/03/28/jr-east-fully-opens-takanawa-gateway-city/",
+"note": "2026년 3월 전면 개장"
+},
+{
+"cat": "stay",
+"ko": "호텔 그레이서리 신주쿠",
+"en": "Hotel Gracery Shinjuku",
+"lat": 35.69556,
+"lon": 139.70228,
+"d": "고질라 머리가 있는 가부키초 중급 호텔",
+"src": "https://gracery.com/shinjuku/"
+},
+{
+"cat": "stay",
+"ko": "시부야 스트림 호텔",
+"en": "SHIBUYA STREAM HOTEL",
+"lat": 35.65721,
+"lon": 139.70317,
+"d": "시부야역과 바로 이어진 호텔",
+"src": "https://tokyuhotels.co.jp/shibuyastream/access/index.html"
+},
+{
+"cat": "stay",
+"ko": "미쓰이 가든 호텔 긴자 고초메",
+"en": "Mitsui Garden Hotel Ginza-gochome",
+"lat": 35.66879,
+"lon": 139.76671,
+"d": "긴자 중심가 중급 호텔",
+"src": "https://www.gardenhotels.co.jp/ginza-gochome/"
+},
+{
+"cat": "stay",
+"ko": "호텔 메트로폴리탄 마루노우치",
+"en": "Hotel Metropolitan Marunouchi",
+"lat": 35.68376,
+"lon": 139.7685,
+"d": "도쿄역 니혼바시 출구와 이어진 호텔",
+"src": "https://marunouchi.metropolitan.jp/"
+},
+{
+"cat": "stay",
+"ko": "더 게이트 호텔 가미나리몬",
+"en": "THE GATE HOTEL Kaminarimon",
+"lat": 35.71087,
+"lon": 139.79522,
+"d": "가미나리몬 근처 고급 호텔",
+"src": "https://www.jalan.net/yad396493"
+}
+]

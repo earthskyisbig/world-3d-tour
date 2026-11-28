@@ -4,4 +4,4 @@
 
 - 키가 없으면 위성사진(Esri) 모드로 열린다. ⚙에서 Cesium ion 토큰이나 구글 Map Tiles API 키를 넣으면 실사 3D.
 - 공개 기본 키는 `config.js`(Cesium ion 토큰은 Allowed URLs를 이 사이트로 제한).
-- 명소 추가는 `cities.js`.
+- 명소는 `cities.js`, 맛집·쇼핑·요즘 뜨는 곳·숙소는 `research/<도시>.json`을 고친 뒤 `py build_extras.py`로 `extras.js`를 만든다(조사일 2026-11-28, 출처 링크 포함).

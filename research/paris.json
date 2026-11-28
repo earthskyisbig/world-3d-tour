@@ -1,0 +1,21 @@
+[
+{"cat":"food","ko":"르 를레 드 랑트르코트 (생제르맹)","en":"Le Relais de l'Entrecôte (Saint-Germain)","lat":48.85464,"lon":2.33277,"d":"비밀 소스 스테이크 프리트 단일 메뉴","src":"https://joinpearl.co/restaurants/paris-france/le-relais-de-l-entrecote","note":"예약 없이 줄 서서 입장"},
+{"cat":"food","ko":"부이용 샤르티에 (그랑 불바르)","en":"Bouillon Chartier Grands Boulevards","lat":48.87194,"lon":2.34301,"d":"1896년 문을 연 저렴한 전통 부이용 식당","src":"https://mesprestiges.com/en/paris/places/bouillon-chartier-grands-boulevards","note":"주요리 약 10~12유로대"},
+{"cat":"food","ko":"안젤리나 리볼리 본점","en":"Angelina (226 Rue de Rivoli)","lat":48.86508,"lon":2.32841,"d":"1903년 개업 · 진한 핫초코와 몽블랑","src":"https://www.sortiraparis.com/en/where-to-eat-in-paris/brunch-cafe-tea-time/articles/334956-angelina-more-than-a-century-of-sweetness-and-elegance-on-rue-de-rivoli"},
+{"cat":"food","ko":"라뒤레 샹젤리제","en":"Ladurée Paris Champs-Élysées","lat":48.87082,"lon":2.30317,"d":"마카롱의 대명사 · 샹젤리제 티살롱","src":"https://laduree.com/en/pages/store/laduree-paris-champs-elysees"},
+{"cat":"food","ko":"브레이즈 카페 마레","en":"Breizh Café Marais","lat":48.86063,"lon":2.36182,"d":"브르타뉴식 갈레트·크레프와 시드르","src":"https://www.timeout.com/paris/en/restaurants/breizh-cafe","note":"붐비니 예약 권장"},
+{"cat":"food","ko":"오 피에 드 코숑","en":"Au Pied de Cochon","lat":48.86349,"lon":2.34380,"d":"레알의 양파수프로 유명한 브라스리","src":"https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/guides/290895-where-to-eat-onion-soup-in-paris-our-must-try-addresses"},
+{"cat":"shop","ko":"갤러리 라파예트 오스만","en":"Galeries Lafayette Paris Haussmann","lat":48.87365,"lon":2.33213,"d":"유리 돔 아래 명품·뷰티 백화점","src":"https://haussmann.galerieslafayette.com/"},
+{"cat":"shop","ko":"프랭탕 오스만","en":"Printemps Haussmann","lat":48.87389,"lon":2.32905,"d":"라파예트 옆 대형 백화점 · 테라스 전망","src":"https://www.printemps.com/"},
+{"cat":"shop","ko":"샹젤리제 거리","en":"Avenue des Champs-Élysées","lat":48.87168,"lon":2.30049,"d":"개선문까지 이어지는 플래그십 매장 거리"},
+{"cat":"shop","ko":"마레 지구 (프랑부르주아 거리)","en":"Le Marais – Rue des Francs-Bourgeois","lat":48.85668,"lon":2.36356,"d":"편집숍·디자이너 부티크 골목"},
+{"cat":"shop","ko":"사마리텐 백화점","en":"La Samaritaine","lat":48.85934,"lon":2.34240,"d":"퐁뇌프 옆 아르누보 건축 백화점","src":"https://www.samaritaine.com/"},
+{"cat":"hot","ko":"카르티에 재단 (팔레루아얄 신관)","en":"Fondation Cartier pour l'art contemporain","lat":48.86212,"lon":2.33823,"d":"장 누벨 설계 · 루브르 앞 현대미술관","src":"https://www.designboom.com/architecture/jean-nouvel-fondation-cartier-paris-formafantasma-exhibition-10-15-2025/","note":"2025년 10월 팔레루아얄 광장으로 옮겨 개관"},
+{"cat":"hot","ko":"그랑 팔레","en":"Grand Palais","lat":48.86615,"lon":2.31227,"d":"대규모 복원 뒤 다시 연 유리 지붕 전시장","src":"https://www.dezeen.com/2025/06/19/grand-palais-fully-reopens-chatillon-architectes/","note":"2025년 6월 전면 재개관"},
+{"cat":"hot","ko":"니나 메타예 파티스리","en":"Nina Métayer","lat":48.84697,"lon":2.32610,"d":"세계 최고 파티시에의 첫 매장 겸 티룸","src":"https://www.sortiraparis.com/en/where-to-eat-in-paris/brunch-cafe-tea-time/articles/356124-nina-metayer-opens-her-first-pastry-shop-in-the-6th-arrondissement-of-paris","note":"2026년 11월 21일 개점"},
+{"cat":"stay","ko":"샹그릴라 파리","en":"Shangri-La Paris","lat":48.86372,"lon":2.29343,"d":"에펠탑 전망 객실이 있는 옛 궁전 호텔","src":"https://www.fodors.com/world/europe/france/paris/review-483731.html"},
+{"cat":"stay","ko":"풀만 파리 투르 에펠","en":"Pullman Paris Tour Eiffel","lat":48.85550,"lon":2.29290,"d":"에펠탑 바로 옆 4성급 체인 호텔","src":"https://all.accor.com/hotel/7229/index.en.shtml"},
+{"cat":"stay","ko":"오텔 파브릭","en":"Hôtel Fabric","lat":48.86306,"lon":2.37280,"d":"옛 직물공장을 고친 4성급 · 오베르캄프","src":"https://www.timeout.com/paris/en/hotels/hotel-fabric"},
+{"cat":"stay","ko":"시티즌엠 파리 리옹역","en":"citizenM Paris Gare de Lyon","lat":48.84371,"lon":2.37182,"d":"리옹역 옆 가성비 디자인 호텔","src":"https://www.marriott.com/en-us/hotels/parly-citizenm-paris-gare-de-lyon/reviews/"},
+{"cat":"stay","ko":"제너레이터 파리","en":"Generator Paris","lat":48.87825,"lon":2.36942,"d":"콜로넬 파비앵역 앞 디자인 호스텔","src":"https://www.hostelworld.com/hostels/p/92198/generator-paris/"}
+]

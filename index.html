@@ -21,7 +21,12 @@
   #cities button { flex: 1 1 auto; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--fg); border-radius: 999px;
     padding: 8px 12px; font: 600 14px inherit; font-family: inherit; cursor: pointer; }
   #cities button.on { background: var(--acc); color: #111; border-color: var(--acc); }
+  #cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  #cats button { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--mut); border-radius: 999px;
+    padding: 6px 10px; font: 600 13px inherit; font-family: inherit; cursor: pointer; }
+  #cats button.on { color: #111; border-color: transparent; }
   #spots { flex: 1; overflow-y: auto; padding: 8px 10px 12px; }
+  .grp { margin: 10px 10px 4px; font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--mut); }
   .spot { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; cursor: pointer; }
   .spot:hover, .spot.on { background: rgba(255,255,255,.08); }
   .spot .n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: rgba(255,196,64,.18); color: var(--acc); font-weight: 800;
@@ -36,6 +41,11 @@
     border-left: 6px solid var(--acc); border-radius: 14px; padding: 14px 18px; z-index: 5; display: none; backdrop-filter: blur(10px); }
   #card b { font-size: 22px; } #card i { color: var(--mut); font-style: normal; margin-left: 8px; font-size: 14px; }
   #card p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  #card .badge { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; color: #111; margin-bottom: 6px; }
+  #card .note { color: var(--mut); font-size: 13px; }
+  #card .links { margin-top: 8px; display: flex; gap: 14px; font-size: 13px; }
+  #card .links a { color: var(--acc); text-decoration: none; }
+  #card .x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--mut); font-size: 18px; cursor: pointer; }
   #notice { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(40,30,0,.9); border: 1px solid var(--acc);
     color: #ffe7a6; padding: 8px 14px; border-radius: 10px; font-size: 13px; z-index: 6; display: none; max-width: 60vw; text-align: center; }
   #credit { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.75); z-index: 5; text-shadow: 0 1px 2px #000; }
@@ -59,8 +69,9 @@
 <div id="panel">
   <button id="toggle">접기</button>
   <h1>세계 도시 <span>3D 투어</span></h1>
-  <div class="sub">도시를 고르고, 명소를 누르면 그곳으로 날아가요.</div>
+  <div class="sub">도시를 고르고, 장소를 누르면 그곳으로 날아가요.</div>
   <div id="cities"></div>
+  <div id="cats"></div>
   <div id="spots"></div>
 </div>
 <div id="tools">
@@ -68,7 +79,7 @@
   <button id="tour" title="명소를 차례로 비행">▶ 자동 투어</button>
   <button id="keys" title="실사 3D 키 설정">⚙</button>
 </div>
-<div id="card"><b id="cTitle"></b><i id="cEn"></i><p id="cDesc"></p></div>
+<div id="card"><button class="x" id="cX">×</button><span class="badge" id="cBadge"></span><br><b id="cTitle"></b><i id="cEn"></i><p id="cDesc"></p><p class="note" id="cNote"></p><div class="links" id="cLinks"></div></div>
 <div id="credit"></div>
 <dialog id="dlg">
   <h3 style="margin-top:0">실사 3D 켜기</h3>
@@ -79,7 +90,8 @@
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
 <script src="config.js?v=2"></script>
-<script src="cities.js?v=2"></script>
+<script src="cities.js?v=3"></script>
+<script src="extras.js?v=2"></script>
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -126,19 +138,59 @@
     g.fillStyle = "#111"; g.font = "800 17px 'Noto Sans KR', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(n, 22, 23);
     return c;
   }
-  let city = null, idx = -1;
-  const ell = (sp) => (sp.h || 0) + (city.geoid || 0);
+  const CATS = [
+    { id: "sight", ko: "명소", icon: "", color: "#ffc440" },
+    { id: "food", ko: "맛집", icon: "🍽", color: "#ff7a7a" },
+    { id: "shop", ko: "쇼핑", icon: "🛍", color: "#c39bff" },
+    { id: "hot", ko: "요즘 뜨는 곳", icon: "🔥", color: "#ff9f43" },
+    { id: "stay", ko: "숙소", icon: "🛏", color: "#5cc8ff" },
+  ];
+  const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
+  let on = new Set((ls.get("cats") || "sight,food,shop,hot,stay").split(",").filter((x) => CAT[x]));
+  let city = null, idx = -1, items = [];
+  const ell = (sp) => (sp.h != null ? sp.h : (city.ground || 0) + 15) + (city.geoid || 0);
+  function pinFor(sp, n) {
+    const c = CAT[sp.cat || "sight"];
+    const cv = document.createElement("canvas"); cv.width = 44; cv.height = 58;
+    const g = cv.getContext("2d");
+    g.fillStyle = c.color; g.strokeStyle = "#fff"; g.lineWidth = 3;
+    g.beginPath(); g.arc(22, 22, 18, Math.PI, 0); g.quadraticCurveTo(40, 38, 22, 55); g.quadraticCurveTo(4, 38, 4, 22); g.fill(); g.stroke();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    if (c.icon) { g.font = "18px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; g.fillText(c.icon, 22, 23); }
+    else { g.fillStyle = "#111"; g.font = "800 17px 'Noto Sans KR', sans-serif"; g.fillText(n, 22, 23); }
+    return cv;
+  }
+  function renderCats() {
+    $("cats").innerHTML = "";
+    CATS.forEach((c) => {
+      const b = document.createElement("button");
+      const n = city ? items.filter((x) => (x.cat || "sight") === c.id).length : 0;
+      b.textContent = (c.icon ? c.icon + " " : "") + c.ko + (n ? " " + n : "");
+      b.classList.toggle("on", on.has(c.id));
+      if (on.has(c.id)) b.style.background = c.color;
+      b.disabled = !n; if (!n) b.style.opacity = .4;
+      b.onclick = () => { on.has(c.id) ? on.delete(c.id) : on.add(c.id); ls.set("cats", [...on].join(",")); showCity(city, false); };
+      $("cats").appendChild(b);
+    });
+  }
   function showCity(c, fly = true) {
     stopAll();
     city = c; idx = -1;
+    items = [...c.spots.map((s) => ({ ...s, cat: s.cat || "sight" })), ...((window.EXTRAS || {})[c.id] || [])];
     viewer.entities.removeAll();
     document.querySelectorAll("#cities button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
     $("spots").innerHTML = "";
-    c.spots.forEach((sp, i) => {
+    renderCats();
+    let lastCat = null, sightN = 0;
+    items.forEach((sp, i) => {
+      if (sp.cat === "sight") sightN++;
+      if (!on.has(sp.cat)) return;
+      if (sp.cat !== lastCat) { const g = document.createElement("div"); g.className = "grp"; g.textContent = (CAT[sp.cat].icon + " " + CAT[sp.cat].ko).trim(); $("spots").appendChild(g); lastCat = sp.cat; }
+      const num = sp.cat === "sight" ? sightN : "";
       viewer.entities.add({
         id: c.id + ":" + i,
         position: Cesium.Cartesian3.fromDegrees(sp.lon, sp.lat, ell(sp)),
-        billboard: { image: pinImage(i + 1), verticalOrigin: Cesium.VerticalOrigin.BOTTOM, scale: 0.8,
+        billboard: { image: pinFor(sp, num), verticalOrigin: Cesium.VerticalOrigin.BOTTOM, scale: 0.8,
                      disableDepthTestDistance: Number.POSITIVE_INFINITY,
                      scaleByDistance: new Cesium.NearFarScalar(800, 1.0, 20000, 0.55) },
         label: { text: sp.ko, font: "700 15px 'Noto Sans KR', sans-serif", fillColor: Cesium.Color.WHITE, outlineColor: Cesium.Color.BLACK,
@@ -149,7 +201,8 @@
       });
       const el = document.createElement("div");
       el.className = "spot"; el.dataset.i = i;
-      el.innerHTML = `<div class="n">${i + 1}</div><div><b>${sp.ko}</b><small>${sp.en}</small></div>`;
+      const cc = CAT[sp.cat];
+      el.innerHTML = `<div class="n" style="background:${cc.color}2e;color:${cc.color}">${cc.icon || num}</div><div><b>${sp.ko}</b><small>${sp.en}</small></div>`;
       el.onclick = () => { stopAll(); goSpot(i); };
       $("spots").appendChild(el);
     });
@@ -168,13 +221,21 @@
   }
   function goSpot(i) {
     idx = i;
-    const sp = city.spots[i];
+    const sp = items[i];
     document.querySelectorAll(".spot").forEach((e) => e.classList.toggle("on", +e.dataset.i === i));
     const el = document.querySelector(`.spot[data-i="${i}"]`); if (el) el.scrollIntoView({ block: "nearest" });
-    $("cTitle").textContent = sp.ko; $("cEn").textContent = sp.en; $("cDesc").textContent = sp.d; $("card").style.display = "block";
-    const target = (city.ground || 0) + ((sp.h || 0) - (city.ground || 0)) * 0.45 + (city.geoid || 0);
+    const cc = CAT[sp.cat];
+    $("cBadge").textContent = (cc.icon + " " + cc.ko).trim(); $("cBadge").style.background = cc.color;
+    $("card").style.borderLeftColor = cc.color;
+    $("cTitle").textContent = sp.ko; $("cEn").textContent = sp.en; $("cDesc").textContent = sp.d;
+    $("cNote").textContent = sp.note || ""; $("cNote").style.display = sp.note ? "block" : "none";
+    const gm = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.en + " " + city.en)}`;
+    $("cLinks").innerHTML = `<a href="${gm}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a>` + (sp.src ? `<a href="${sp.src}" target="_blank" rel="noopener">출처 ↗</a>` : "");
+    $("card").style.display = "block";
+    const top = sp.h != null ? sp.h : (city.ground || 0) + 15;
+    const target = (city.ground || 0) + (top - (city.ground || 0)) * 0.45 + (city.geoid || 0);
     const heading = Cesium.Math.toDegrees(viewer.camera.heading);
-    return flyAround(sp.lat, sp.lon, target, sp.range || 900, heading, -28, 3.2);
+    return flyAround(sp.lat, sp.lon, target, sp.range || (sp.cat === "sight" ? 900 : 750), heading, -32, 3.2);
   }
 
   // ---------- drone orbit & auto tour ----------
@@ -203,7 +264,9 @@
   function stopAll() { stopOrbit(); touring = false; clearTimeout(tourTimer); $("tour").classList.remove("on"); $("tour").textContent = "▶ 자동 투어"; }
   async function tourStep() {
     if (!touring) return;
-    const next = (idx + 1) % city.spots.length;
+    const vis = items.map((x, k) => k).filter((k) => on.has(items[k].cat));
+    if (!vis.length) { stopAll(); return; }
+    const next = vis.find((k) => k > idx) ?? vis[0];
     stopOrbit();
     await goSpot(next);
     if (!touring) return;
@@ -232,6 +295,7 @@
     b.textContent = c.ko; b.dataset.id = c.id; b.onclick = () => showCity(c);
     $("cities").appendChild(b);
   });
+  $("cX").onclick = () => { $("card").style.display = "none"; };
   $("toggle").onclick = () => { $("panel").classList.toggle("min"); $("toggle").textContent = $("panel").classList.contains("min") ? "펼치기" : "접기"; };
 
   // ---------- keys dialog ----------

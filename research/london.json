@@ -1,0 +1,189 @@
+[
+{
+"cat": "food",
+"ko": "버러 마켓",
+"en": "Borough Market",
+"lat": 51.50559,
+"lon": -0.09031,
+"d": "런던 대표 식재료·길거리 음식 시장",
+"src": "https://boroughmarket.org.uk/visit-us/",
+"note": "월요일 휴무(12월은 매일 영업)"
+},
+{
+"cat": "food",
+"ko": "디슘 코벤트가든",
+"en": "Dishoom Covent Garden",
+"lat": 51.51245,
+"lon": -0.12682,
+"d": "봄베이 카페풍 인도 음식점 1호점",
+"src": "https://www.dishoom.com/covent-garden/"
+},
+{
+"cat": "food",
+"ko": "골든 하인드",
+"en": "The Golden Hind",
+"lat": 51.51798,
+"lon": -0.15097,
+"d": "1914년 문 연 피시 앤 칩스 집",
+"src": "https://www.opentable.com/r/the-golden-hind-london"
+},
+{
+"cat": "food",
+"ko": "혹스무어 세븐 다이얼스",
+"en": "Hawksmoor Seven Dials",
+"lat": 51.51346,
+"lon": -0.12575,
+"d": "영국식 스테이크하우스 · 선데이 로스트",
+"src": "https://www.thehawksmoor.com/locations/seven-dials/",
+"note": "OpenTable 평점 약 4.6 (1만3천 건 이상)"
+},
+{
+"cat": "food",
+"ko": "스케치 갤러리",
+"en": "sketch (The Gallery)",
+"lat": 51.51273,
+"lon": -0.14149,
+"d": "분홍빛 공간의 애프터눈 티 명소",
+"src": "https://www.timeout.com/london/restaurants/sketch-gallery-afternoon-tea"
+},
+{
+"cat": "food",
+"ko": "플랫 아이언 코벤트가든",
+"en": "Flat Iron Covent Garden",
+"lat": 51.51081,
+"lon": -0.12399,
+"d": "가성비 스테이크 체인",
+"src": "https://www.coventgarden.london/restaurants/flat-iron"
+},
+{
+"cat": "shop",
+"ko": "해러즈",
+"en": "Harrods",
+"lat": 51.49924,
+"lon": -0.16301,
+"d": "나이츠브리지 대표 고급 백화점",
+"src": "https://www.harrods.com/"
+},
+{
+"cat": "shop",
+"ko": "셀프리지스",
+"en": "Selfridges, Oxford Street",
+"lat": 51.51418,
+"lon": -0.15263,
+"d": "옥스퍼드 스트리트 대형 백화점",
+"src": "https://www.selfridges.com/"
+},
+{
+"cat": "shop",
+"ko": "리버티 런던",
+"en": "Liberty London",
+"lat": 51.51376,
+"lon": -0.14008,
+"d": "튜더 양식 건물 백화점 · 직물로 유명",
+"src": "https://www.libertylondon.com/"
+},
+{
+"cat": "shop",
+"ko": "코벤트가든 마켓",
+"en": "Covent Garden Market",
+"lat": 51.51198,
+"lon": -0.12274,
+"d": "광장과 아케이드 상점·거리 공연",
+"src": "https://www.coventgarden.london/"
+},
+{
+"cat": "shop",
+"ko": "캠든 마켓",
+"en": "Camden Market",
+"lat": 51.54126,
+"lon": -0.14609,
+"d": "운하 옆 빈티지·노점 음식 시장",
+"src": "https://www.camdenmarket.com/"
+},
+{
+"cat": "hot",
+"ko": "배터시 발전소",
+"en": "Battersea Power Station",
+"lat": 51.48178,
+"lon": -0.14455,
+"d": "옛 발전소를 바꾼 쇼핑·식당 단지",
+"src": "https://www.thestar.com.my/business/business-news/2026/10/01/battersea-power-station-draws-50-million-visitors-since-2022-reopening",
+"note": "2022년 재개장 뒤 방문객 5천만 명 (2026.10 보도)"
+},
+{
+"cat": "hot",
+"ko": "콜 드롭스 야드",
+"en": "Coal Drops Yard",
+"lat": 51.5358,
+"lon": -0.12648,
+"d": "킹스크로스 옛 석탄창고 쇼핑가",
+"src": "https://www.retailgazette.co.uk/blog/2026/01/kings-cross-coal-drops-yard/",
+"note": "매출 전년 대비 20% 증가 (2026.1 보도)"
+},
+{
+"cat": "hot",
+"ko": "V&A 이스트 뮤지엄",
+"en": "V&A East Museum",
+"lat": 51.54187,
+"lon": -0.01357,
+"d": "올림픽공원의 새 무료 디자인 박물관",
+"src": "https://hypebeast.com/2026/4/v-a-east-opening-news-london-o-donnel-tuomey-architecture",
+"note": "2026년 4월 18일 개관"
+},
+{
+"cat": "hot",
+"ko": "V&A 이스트 스토어하우스",
+"en": "V&A East Storehouse",
+"lat": 51.54644,
+"lon": -0.02118,
+"d": "소장품 수장고를 공개한 무료 전시관",
+"src": "https://www.dezeen.com/2025/05/28/diller-scofidio-renfro-va-east-storehouse/amp/",
+"note": "2025년 5월 개관 · 신청하면 소장품을 꺼내 볼 수 있음"
+},
+{
+"cat": "stay",
+"ko": "프리미어 인 런던 카운티홀",
+"en": "Premier Inn London County Hall",
+"lat": 51.50248,
+"lon": -0.11825,
+"d": "런던아이 옆 실속형 체인 호텔",
+"src": "https://www.premierinn.com/gb/en/hotels/england/greater-london/london/london-county-hall.html"
+},
+{
+"cat": "stay",
+"ko": "파크 플라자 웨스트민스터 브리지",
+"en": "Park Plaza Westminster Bridge London",
+"lat": 51.50092,
+"lon": -0.1166,
+"d": "빅벤 건너편 대형 4성 호텔",
+"src": "https://www.radissonhotels.com/en-us/hotels/park-plaza-westminster-bridge-london/reviews",
+"note": "TripAdvisor 4.5/5 (약 2만6천 건)"
+},
+{
+"cat": "stay",
+"ko": "더 혹스턴 홀본",
+"en": "The Hoxton, Holborn",
+"lat": 51.51721,
+"lon": -0.1221,
+"d": "홀본의 감각적인 중가 호텔",
+"src": "https://thehoxton.com/london/holborn/"
+},
+{
+"cat": "stay",
+"ko": "시티즌엠 타워 오브 런던",
+"en": "citizenM Tower of London",
+"lat": 51.51016,
+"lon": -0.07643,
+"d": "런던탑 앞 콤팩트 디자인 호텔",
+"src": "https://www.marriott.com/en-us/hotels/lontl-citizenm-tower-of-london/overview/"
+},
+{
+"cat": "stay",
+"ko": "더 사보이",
+"en": "The Savoy",
+"lat": 51.51012,
+"lon": -0.12026,
+"d": "1889년 개관한 스트랜드의 최고급 호텔",
+"src": "https://www.thesavoylondon.com/"
+}
+]

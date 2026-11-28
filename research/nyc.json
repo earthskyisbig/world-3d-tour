@@ -1,0 +1,21 @@
+[
+{"cat":"food","ko":"카츠 델리카트슨","en":"Katz's Delicatessen","lat":40.72234,"lon":-73.98735,"d":"1888년 창업 · 파스트라미 샌드위치 델리","src":"https://katzsdelicatessen.com/"},
+{"cat":"food","ko":"조스 피자","en":"Joe's Pizza (Carmine St)","lat":40.73057,"lon":-74.00209,"d":"뉴욕식 조각 피자 · 그리니치빌리지 본점","src":"https://www.joespizzanyc.com/"},
+{"cat":"food","ko":"피터 루거 스테이크하우스","en":"Peter Luger Steak House","lat":40.70987,"lon":-73.96256,"d":"1887년 창업 · 윌리엄스버그 스테이크","src":"https://guide.michelin.com/en/new-york-state/new-york/restaurant/peter-luger","note":"La Carte 집계 4.1/5 (리뷰 약 4.9만 건, 2026-04)"},
+{"cat":"food","ko":"에사 베이글","en":"Ess-a-Bagel (1st Ave)","lat":40.73425,"lon":-73.98005,"d":"뉴욕 대표 베이글 · 줄 서는 곳","src":"https://perishablenews.com/?p=438025","note":"2026 New York BagelFest 'Best Bagel' 수상"},
+{"cat":"food","ko":"코트 (COTE)","en":"COTE Korean Steakhouse","lat":40.74104,"lon":-73.99143,"d":"미쉐린 1스타 한국식 고깃집 · 플랫아이언","src":"https://guide.michelin.com/us/new-york/cote/restaurant","note":"미쉐린 1스타 · 예약 권장"},
+{"cat":"food","ko":"쉐이크쉑 매디슨스퀘어파크","en":"Shake Shack Madison Square Park","lat":40.74151,"lon":-73.98817,"d":"쉐이크쉑 1호점 · 공원 안 버거 키오스크","src":"https://shakeshack.com/location/madison-square-park-nyc"},
+{"cat":"shop","ko":"메이시스 헤럴드스퀘어","en":"Macy's Herald Square","lat":40.75089,"lon":-73.98926,"d":"한 블록 전체 대형 백화점 · 34번가","src":"https://www.macys.com/stores/ny/newyork/herald-square_10.html"},
+{"cat":"shop","ko":"블루밍데일스 59번가","en":"Bloomingdale's 59th Street","lat":40.76221,"lon":-73.96717,"d":"미드타운 이스트 대표 백화점","src":"https://www.bloomingdales.com/stores/ny/newyork/59th-street_1000.html"},
+{"cat":"shop","ko":"소호 브로드웨이","en":"SoHo (Broadway & Prince St)","lat":40.72424,"lon":-73.99778,"d":"브랜드 매장 모인 쇼핑 거리","src":"https://www.nycgo.com/neighborhoods/manhattan/soho"},
+{"cat":"shop","ko":"허드슨야드 쇼핑몰","en":"The Shops & Restaurants at Hudson Yards","lat":40.75335,"lon":-74.00102,"d":"베슬 옆 고급 쇼핑몰","src":"https://www.hudsonyardsnewyork.com/shop"},
+{"cat":"hot","ko":"타임아웃 마켓 유니언스퀘어","en":"Time Out Market New York, Union Square","lat":40.73367,"lon":-73.98856,"d":"2025년 9월 개장 푸드홀 · 유니언스퀘어","src":"https://www.timeout.com/about/latest-news/time-out-market-new-york-union-square-has-opened-its-doors-to-the-public-092625","note":"2025-09-26 개장"},
+{"cat":"hot","ko":"아르떼뮤지엄 뉴욕","en":"ARTE MUSEUM New York","lat":40.74700,"lon":-74.00870,"d":"한국 디스트릭트의 몰입형 미디어아트관","src":"https://newsroom.feverup.com/en-US/252217-arte-museum-new-york-opening-at-chelsea-piers-september-1/","note":"2025-09-01 개장 · 위치는 첼시피어 부근 어림"},
+{"cat":"hot","ko":"프릭 컬렉션","en":"The Frick Collection","lat":40.77126,"lon":-73.96717,"d":"5년 공사 끝 2025년 재개관 · 저택 미술관","src":"https://business.nyctourism.com/press-media/press-releases/whats-new-in-nyc-may-2026","note":"2025-04-17 재개관"},
+{"cat":"hot","ko":"할렘 스튜디오 뮤지엄","en":"The Studio Museum in Harlem","lat":40.80842,"lon":-73.94762,"d":"2025년 11월 새 건물 개관 · 할렘","src":"https://business.nyctourism.com/press-media/press-releases/whats-new-in-nyc-may-2026","note":"2025-11-15 새 건물 개관"},
+{"cat":"stay","ko":"포드 타임스스퀘어","en":"The Pod Times Square","lat":40.75850,"lon":-73.99323,"d":"작은 방 가성비 호텔 · 타임스스퀘어 서쪽","src":"https://www.thepodhotel.com/pod-times-square"},
+{"cat":"stay","ko":"목시 NYC 타임스스퀘어","en":"Moxy NYC Times Square","lat":40.75223,"lon":-73.98926,"d":"메리어트 계열 실속형 · 루프톱 바","src":"https://www.marriott.com/en-us/hotels/nycxt-moxy-nyc-times-square/overview/"},
+{"cat":"stay","ko":"시티즌엠 뉴욕 타임스스퀘어","en":"citizenM New York Times Square","lat":40.76158,"lon":-73.98497,"d":"중간 가격대 · 브로드웨이 극장가 옆","src":"https://www.citizenm.com/hotels/united-states/new-york/new-york-times-square-hotel"},
+{"cat":"stay","ko":"알로 소호","en":"Arlo SoHo","lat":40.72443,"lon":-74.00825,"d":"소호·트라이베카 사이 부티크 호텔","src":"https://arlohotels.com/arlo-soho/"},
+{"cat":"stay","ko":"더 플라자 호텔","en":"The Plaza","lat":40.76446,"lon":-73.97449,"d":"센트럴파크 남쪽 끝 고급 호텔","src":"https://www.theplazany.com/"}
+]

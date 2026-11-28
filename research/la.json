@@ -1,0 +1,21 @@
+[
+{"cat":"food","ko":"인앤아웃 버거 할리우드점","en":"In-N-Out Burger (7009 Sunset Blvd)","lat":34.09823,"lon":-118.34171,"d":"LA 대표 수제버거 · 애니멀 스타일","src":"https://www.in-n-out.com/locations"},
+{"cat":"food","ko":"그랜드 센트럴 마켓","en":"Grand Central Market","lat":34.05086,"lon":-118.24900,"d":"다운타운 100년 넘은 실내 푸드마켓","src":"https://www.grandcentralmarket.com/"},
+{"cat":"food","ko":"파크스 BBQ","en":"Park's BBQ","lat":34.05400,"lon":-118.29204,"d":"코리아타운 고급 한국식 바비큐","src":"https://guide.michelin.com/en/california/us-los-angeles/restaurant/parks-bbq","note":"미쉐린 가이드 수록 · $$$"},
+{"cat":"food","ko":"백정 LA","en":"Baekjeong (3429 W 8th St)","lat":34.05783,"lon":-118.30387,"d":"코리아타운 인기 고깃집","src":"https://en.koreadaily.com/?p=49382","note":"2024년 새 주소로 이전"},
+{"cat":"food","ko":"필립 더 오리지널","en":"Philippe The Original","lat":34.05967,"lon":-118.23694,"d":"1908년 개업 · 프렌치 딥 샌드위치 원조집","src":"https://en.wikipedia.org/wiki/Philippe_the_Original"},
+{"cat":"food","ko":"핑크스 핫도그","en":"Pink's Hot Dogs","lat":34.08391,"lon":-118.34428,"d":"1939년부터 · 할리우드 명물 칠리 핫도그","src":"https://www.timeout.com/los-angeles/restaurants/pinks-hot-dogs"},
+{"cat":"shop","ko":"더 그로브","en":"The Grove","lat":34.07259,"lon":-118.35774,"d":"트롤리가 다니는 야외 쇼핑몰","src":"https://thegrovela.com/","note":"파머스 마켓과 붙어 있음"},
+{"cat":"shop","ko":"로데오 드라이브","en":"Rodeo Drive","lat":34.06763,"lon":-118.40135,"d":"베벌리힐스 명품 거리","src":"https://www.rodeodrive-bh.com/"},
+{"cat":"shop","ko":"멜로즈 애비뉴","en":"Melrose Avenue","lat":34.08368,"lon":-118.35611,"d":"편집숍·빈티지 거리 · 핑크 벽","src":"https://www.discoverlosangeles.com/things-to-do/the-guide-to-melrose-avenue"},
+{"cat":"shop","ko":"시타델 아울렛","en":"Citadel Outlets","lat":34.00755,"lon":-118.15267,"d":"다운타운 근교 대형 아울렛","src":"https://www.citadeloutlets.com/"},
+{"cat":"shop","ko":"서드 스트리트 프롬나드","en":"Third Street Promenade","lat":34.01633,"lon":-118.49690,"d":"산타모니카 보행자 쇼핑 거리","src":"https://www.downtownsm.com/third-street-promenade"},
+{"cat":"hot","ko":"루커스 내러티브 아트 뮤지엄","en":"Lucas Museum of Narrative Art","lat":34.01578,"lon":-118.29074,"d":"조지 루커스의 이야기 예술 박물관","src":"https://lucasmuseum.org/press/lucas-museum-of-narrative-art-opens-to-the-public-on-september-22-2026","note":"2026년 9월 22일 개관"},
+{"cat":"hot","ko":"새뮤얼 오신 항공우주센터","en":"Samuel Oschin Air and Space Center","lat":34.01605,"lon":-118.28487,"d":"우주왕복선 인데버호 수직 전시","src":"https://generalaviationnews.com/2026/11/17/samuel-oschin-air-and-space-center-opens-in-los-angeles/","note":"2026년 11월 13일 개관 · 무료, 시간 예약 필요"},
+{"cat":"hot","ko":"LACMA 데이비드 게펜 갤러리","en":"LACMA David Geffen Galleries","lat":34.06286,"lon":-118.35733,"d":"페터 춤토르 설계 LACMA 새 전시관","src":"https://www.lacma.org/press/lacma-inaugurates-its-new-david-geffen-galleries-celebratory-ribbon-cutting-ceremony","note":"2026년 5월 일반 공개"},
+{"cat":"hot","ko":"인튜이트 돔","en":"Intuit Dome","lat":33.94426,"lon":-118.34217,"d":"LA 클리퍼스 새 홈구장 · 잉글우드","src":"https://www.nba.com/news/intuit-dome-opens-its-doors-to-la-clippers-fans-for-1st-look","note":"2024년 8월 개장 · 현금 사용 불가"},
+{"cat":"stay","ko":"할리우드 루스벨트 호텔","en":"The Hollywood Roosevelt","lat":34.10093,"lon":-118.34219,"d":"할리우드 대로 1927년 역사 호텔","src":"https://www.thehollywoodroosevelt.com/"},
+{"cat":"stay","ko":"더 라인 호텔 LA","en":"The LINE LA","lat":34.06218,"lon":-118.30098,"d":"코리아타운 한복판 디자인 호텔","src":"https://www.thelinehotel.com/los-angeles/"},
+{"cat":"stay","ko":"페어몬트 미라마 호텔 앤 방갈로","en":"Fairmont Miramar Hotel & Bungalows","lat":34.01802,"lon":-118.50161,"d":"산타모니카 해변 근처 고급 호텔","src":"https://www.santamonica.com/hotels/fairmont-miramar-hotel-bungalows/"},
+{"cat":"stay","ko":"베벌리 힐튼","en":"The Beverly Hilton","lat":34.06609,"lon":-118.41269,"d":"골든글로브 시상식이 열리는 호텔","src":"https://www.beverlyhilton.com/"}
+]

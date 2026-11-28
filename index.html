@@ -17,9 +17,11 @@
   #panel h1 { margin: 0; padding: 18px 20px 6px; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
   #panel h1 span { color: var(--acc); }
   #panel .sub { padding: 0 20px 12px; color: var(--mut); font-size: 13px; }
-  #cities { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; border-bottom: 1px solid var(--line); }
-  #cities button { flex: 1 1 auto; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--fg); border-radius: 999px;
-    padding: 8px 12px; font: 600 14px inherit; font-family: inherit; cursor: pointer; }
+  #cities { padding: 0 14px 10px; border-bottom: 1px solid var(--line); max-height: 34vh; overflow-y: auto; }
+  #cities .reg { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
+  #cities .reg span { font-size: 11px; font-weight: 800; color: var(--mut); width: 100%; margin-top: 2px; }
+  #cities button { border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--fg); border-radius: 999px;
+    padding: 6px 11px; font: 600 13px inherit; font-family: inherit; cursor: pointer; }
   #cities button.on { background: var(--acc); color: #111; border-color: var(--acc); }
   #cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
   #cats button { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--mut); border-radius: 999px;
@@ -48,6 +50,7 @@
   #card .x { position: absolute; top: 6px; right: 10px; background: none; border: 0; color: var(--mut); font-size: 18px; cursor: pointer; }
   #notice { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(40,30,0,.9); border: 1px solid var(--acc);
     color: #ffe7a6; padding: 8px 14px; border-radius: 10px; font-size: 13px; z-index: 6; display: none; max-width: 60vw; text-align: center; }
+  #musicCredit { position: absolute; right: 12px; bottom: 24px; font-size: 11px; color: rgba(255,255,255,.7); z-index: 5; text-shadow: 0 1px 2px #000; }
   #credit { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.75); z-index: 5; text-shadow: 0 1px 2px #000; }
   dialog { background: #121822; color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 460px; }
   dialog input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #0b0f15; color: var(--fg); margin: 6px 0 12px; }
@@ -75,12 +78,16 @@
   <div id="spots"></div>
 </div>
 <div id="tools">
+  <button id="music" title="배경음악 켜기/끄기">🎵</button>
+  <button id="nextTrack" title="다음 곡">⏭</button>
+  <button id="sfx" title="효과음 켜기/끄기">🔊</button>
   <button id="orbit" title="지금 보는 곳을 천천히 선회">🚁 드론 선회</button>
   <button id="tour" title="명소를 차례로 비행">▶ 자동 투어</button>
   <button id="keys" title="실사 3D 키 설정">⚙</button>
 </div>
 <div id="card"><button class="x" id="cX">×</button><span class="badge" id="cBadge"></span><br><b id="cTitle"></b><i id="cEn"></i><p id="cDesc"></p><p class="note" id="cNote"></p><div class="links" id="cLinks"></div></div>
 <div id="credit"></div>
+<div id="musicCredit"></div>
 <dialog id="dlg">
   <h3 style="margin-top:0">실사 3D 켜기</h3>
   <p>구글 실사 3D 타일을 쓰려면 키가 하나 필요해요. 둘 중 하나만 넣으면 됩니다. 이 브라우저에만 저장돼요.</p>
@@ -89,9 +96,10 @@
   <div style="display:flex;gap:8px;justify-content:flex-end"><button id="clear" style="background:#333;color:#ddd">지우기</button><button id="save">저장하고 다시 열기</button></div>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.123.0/Build/Cesium/Cesium.js"></script>
+<script src="sound.js?v=1"></script>
 <script src="config.js?v=2"></script>
-<script src="cities.js?v=3"></script>
-<script src="extras.js?v=2"></script>
+<script src="cities.js?v=4"></script>
+<script src="extras.js?v=3"></script>
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -176,7 +184,8 @@
   function showCity(c, fly = true) {
     stopAll();
     city = c; idx = -1;
-    items = [...c.spots.map((s) => ({ ...s, cat: s.cat || "sight" })), ...((window.EXTRAS || {})[c.id] || [])];
+    const ex = (window.EXTRAS || {})[c.id] || [];
+    items = [...c.spots.map((s) => ({ ...s, cat: s.cat || "sight" })), ...ex.filter((x) => x.cat === "sight"), ...ex.filter((x) => x.cat !== "sight")];
     viewer.entities.removeAll();
     document.querySelectorAll("#cities button").forEach((b) => b.classList.toggle("on", b.dataset.id === c.id));
     $("spots").innerHTML = "";
@@ -203,21 +212,23 @@
       el.className = "spot"; el.dataset.i = i;
       const cc = CAT[sp.cat];
       el.innerHTML = `<div class="n" style="background:${cc.color}2e;color:${cc.color}">${cc.icon || num}</div><div><b>${sp.ko}</b><small>${sp.en}</small></div>`;
-      el.onclick = () => { stopAll(); goSpot(i); };
+      el.onclick = () => { Sound.click(); stopAll(); goSpot(i); };
       $("spots").appendChild(el);
     });
     $("card").style.display = "none";
     if (fly) {
       const v = c.view;
-      flyAround(v.lat, v.lon, (c.ground || 0) + (c.geoid || 0), v.range, v.heading, v.pitch, 4);
+      flyAround(v.lat, v.lon, (c.ground || 0) + (c.geoid || 0), v.range, v.heading, v.pitch, 4, "big");
     }
     try { history.replaceState(null, "", "#" + c.id); } catch (e) {}
+    if (photo) { $("notice").style.display = c.flat ? "block" : "none"; if (c.flat) $("notice").textContent = c.ko + " 지역은 구글 3D 건물 자료가 없어 위성사진처럼 평평하게 보여요."; }
   }
-  function flyAround(lat, lon, hEll, range, heading, pitch, dur) {
+  function flyAround(lat, lon, hEll, range, heading, pitch, dur, sound) {
     const center = Cesium.Cartesian3.fromDegrees(lon, lat, hEll);
+    if (sound) Sound.whoosh(dur * 0.95, sound === "big");
     return new Promise((res) => viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(center, 0), {
       offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(heading), Cesium.Math.toRadians(pitch), range),
-      duration: dur, complete: res, cancel: res }));
+      duration: dur, complete: () => { if (sound === "spot") Sound.chime(); res(); }, cancel: res }));
   }
   function goSpot(i) {
     idx = i;
@@ -235,7 +246,7 @@
     const top = sp.h != null ? sp.h : (city.ground || 0) + 15;
     const target = (city.ground || 0) + (top - (city.ground || 0)) * 0.45 + (city.geoid || 0);
     const heading = Cesium.Math.toDegrees(viewer.camera.heading);
-    return flyAround(sp.lat, sp.lon, target, sp.range || (sp.cat === "sight" ? 900 : 750), heading, -32, 3.2);
+    return flyAround(sp.lat, sp.lon, target, sp.range || (sp.cat === "sight" ? 900 : 750), heading, -32, 3.2, "spot");
   }
 
   // ---------- drone orbit & auto tour ----------
@@ -285,16 +296,28 @@
   new Cesium.ScreenSpaceEventHandler(viewer.canvas).setInputAction((m) => {
     const picked = viewer.scene.pick(m.position);
     if (picked && picked.id && typeof picked.id.id === "string" && picked.id.id.startsWith(city.id + ":")) {
-      stopAll(); goSpot(+picked.id.id.split(":")[1]);
+      Sound.click(); stopAll(); goSpot(+picked.id.id.split(":")[1]);
     }
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
   // ---------- city buttons ----------
+  const regs = {};
+  ["아시아", "중동", "유럽", "미주"].forEach((r) => { const d = document.createElement("div"); d.className = "reg"; d.innerHTML = `<span>${r}</span>`; regs[r] = d; $("cities").appendChild(d); });
   window.CITIES.forEach((c) => {
     const b = document.createElement("button");
-    b.textContent = c.ko; b.dataset.id = c.id; b.onclick = () => showCity(c);
-    $("cities").appendChild(b);
+    b.textContent = c.ko; b.dataset.id = c.id; b.onclick = () => { Sound.click(); showCity(c); };
+    (regs[c.region] || $("cities")).appendChild(b);
   });
+  function soundUI() {
+    $("music").textContent = Sound.musicOn ? "🎵" : "🔇"; $("music").classList.toggle("on", Sound.musicOn);
+    $("music").title = Sound.musicOn ? "배경음악 끄기 · 지금: " + Sound.title : "배경음악 켜기";
+    $("sfx").textContent = Sound.sfxOn ? "🔊" : "🔈"; $("sfx").classList.toggle("on", Sound.sfxOn);
+    $("musicCredit").textContent = Sound.musicOn ? "♪ " + Sound.title + " · " + Sound.CREDIT : "";
+  }
+  Sound.setOnChange(soundUI); soundUI();
+  $("music").onclick = () => Sound.toggleMusic();
+  $("nextTrack").onclick = () => { Sound.click(); Sound.next(); };
+  $("sfx").onclick = () => Sound.toggleSfx();
   $("cX").onclick = () => { $("card").style.display = "none"; };
   $("toggle").onclick = () => { $("panel").classList.toggle("min"); $("toggle").textContent = $("panel").classList.contains("min") ? "펼치기" : "접기"; };
 

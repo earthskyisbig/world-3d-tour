@@ -2,7 +2,7 @@
 // geoid = 그 도시의 지오이드 높이(타원체 높이 = 해발 + geoid). 구글 3D 타일은 타원체 높이를 쓴다.
 window.CITIES = [
   {
-    id: "nyc", ko: "뉴욕", en: "New York", geoid: -33, ground: 10,
+    id: "nyc", region: "미주", ko: "뉴욕", en: "New York", geoid: -33, ground: 10,
     view: { lat: 40.7128, lon: -74.006, range: 9000, heading: 30, pitch: -28 },
     spots: [
       { ko: "자유의 여신상", en: "Statue of Liberty", lat: 40.68925, lon: -74.0445, h: 93, range: 700, d: "1886년 프랑스가 선물. 배터리 파크에서 리버티섬 페리를 타요." },
@@ -24,7 +24,7 @@ window.CITIES = [
     ]
   },
   {
-    id: "la", ko: "로스앤젤레스", en: "Los Angeles", geoid: -35, ground: 100,
+    id: "la", region: "미주", ko: "로스앤젤레스", en: "Los Angeles", geoid: -35, ground: 100,
     view: { lat: 34.06, lon: -118.32, range: 22000, heading: 0, pitch: -25 },
     spots: [
       { ko: "할리우드 사인", en: "Hollywood Sign", lat: 34.13410, lon: -118.32150, h: 490, range: 900, d: "리 산 비탈의 대형 글자. 그리피스 천문대에서 잘 보여요." },
@@ -39,7 +39,7 @@ window.CITIES = [
     ]
   },
   {
-    id: "paris", ko: "파리", en: "Paris", geoid: 45, ground: 35,
+    id: "paris", region: "유럽", ko: "파리", en: "Paris", geoid: 45, ground: 35,
     view: { lat: 48.8566, lon: 2.3200, range: 9000, heading: 110, pitch: -28 },
     spots: [
       { ko: "에펠탑", en: "Eiffel Tower", lat: 48.85837, lon: 2.29448, h: 330, range: 1200, d: "1889년 만국박람회 때 세운 330m 철탑." },
@@ -51,7 +51,7 @@ window.CITIES = [
     ]
   },
   {
-    id: "tokyo", ko: "도쿄", en: "Tokyo", geoid: 37, ground: 10,
+    id: "tokyo", region: "아시아", ko: "도쿄", en: "Tokyo", geoid: 37, ground: 10,
     view: { lat: 35.6800, lon: 139.7600, range: 14000, heading: 0, pitch: -28 },
     spots: [
       { ko: "센소지", en: "Sensō-ji", lat: 35.71479, lon: 139.79672, h: 30, range: 600, d: "도쿄에서 가장 오래된 절. 가미나리몬의 큰 붉은 등." },
@@ -64,7 +64,7 @@ window.CITIES = [
     ]
   },
   {
-    id: "london", ko: "런던", en: "London", geoid: 46, ground: 10,
+    id: "london", region: "유럽", ko: "런던", en: "London", geoid: 46, ground: 10,
     view: { lat: 51.5050, lon: -0.1100, range: 9000, heading: 90, pitch: -28 },
     spots: [
       { ko: "빅벤 · 국회의사당", en: "Big Ben", lat: 51.50070, lon: -0.12460, h: 96, range: 800, d: "템스강변의 시계탑(엘리자베스 타워)." },
@@ -77,3 +77,17 @@ window.CITIES = [
     ]
   }
 ];
+
+// 2026-11-28 추가 도시: 명소·맛집 등은 research/<id>.json → extras.js
+window.CITIES.push(
+  { id: "seoul", region: "아시아", ko: "서울", en: "Seoul", geoid: 25, ground: 30, flat: true, view: { lat: 37.5550, lon: 126.9900, range: 13000, heading: 0, pitch: -30 }, spots: [] },
+  { id: "beijing", region: "아시아", ko: "베이징", en: "Beijing", geoid: -9, ground: 45, view: { lat: 39.9000, lon: 116.3970, range: 13000, heading: 0, pitch: -30 }, spots: [] },
+  { id: "shanghai", region: "아시아", ko: "상하이", en: "Shanghai", geoid: 10, ground: 5, view: { lat: 31.2300, lon: 121.4800, range: 8000, heading: 90, pitch: -25 }, spots: [] },
+  { id: "singapore", region: "아시아", ko: "싱가포르", en: "Singapore", geoid: 8, ground: 10, view: { lat: 1.2750, lon: 103.8560, range: 7000, heading: 330, pitch: -25 }, spots: [] },
+  { id: "dubai", region: "중동", ko: "두바이", en: "Dubai", geoid: -33, ground: 5, view: { lat: 25.1850, lon: 55.2650, range: 9000, heading: 45, pitch: -22 }, spots: [] },
+  { id: "berlin", region: "유럽", ko: "베를린", en: "Berlin", geoid: 40, ground: 35, view: { lat: 52.5160, lon: 13.3900, range: 8000, heading: 90, pitch: -28 }, spots: [] },
+  { id: "prague", region: "유럽", ko: "프라하", en: "Prague", geoid: 45, ground: 200, view: { lat: 50.0870, lon: 14.4130, range: 4500, heading: 270, pitch: -25 }, spots: [] },
+  { id: "rome", region: "유럽", ko: "로마", en: "Rome", geoid: 48, ground: 30, view: { lat: 41.8960, lon: 12.4800, range: 7000, heading: 300, pitch: -28 }, spots: [] },
+  { id: "florence", region: "유럽", ko: "피렌체", en: "Florence", geoid: 47, ground: 50, view: { lat: 43.7700, lon: 11.2550, range: 4000, heading: 0, pitch: -28 }, spots: [] },
+  { id: "sf", region: "미주", ko: "샌프란시스코", en: "San Francisco", geoid: -32, ground: 20, view: { lat: 37.7950, lon: -122.4300, range: 11000, heading: 330, pitch: -25 }, spots: [] }
+);
